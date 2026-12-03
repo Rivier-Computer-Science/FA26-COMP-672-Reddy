@@ -21,7 +21,10 @@ This project investigates transfer learning and representation adaptation for fi
 ```text
 FA26-COMP-672-Reddy/
 ├── README.md                                      # Project documentation, setup, and reproduction guide
-├── requirements.txt                               # Python package dependencies
+├── pyproject.toml                                 # PEP 621 project metadata & src package configuration
+├── uv.lock                                        # Exact locked dependency versions & hashes for uv
+├── requirements.txt                               # Standard pip dependency specification
+├── .gitignore                                     # Excludes .venv/, cache files, raw CSVs, and .pt weights
 ├── data/
 │   └── processed/
 │       ├── dataset_summary.txt                    # Deterministic mapping table, retention stats, and class counts

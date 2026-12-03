@@ -1,5 +1,6 @@
 #Custom entries
 data/processed/*.csv
+.pt
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
