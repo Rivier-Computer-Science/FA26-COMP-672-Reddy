@@ -1,0 +1,12 @@
+# Core Deep Learning & Transformer Libraries
+torch>=2.1.0
+transformers>=4.38.0
+datasets>=2.18.0
+
+# Classical NLP Baseline & Evaluation Metrics
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Visualization & Report Figures
+matplotlib>=3.8.0
