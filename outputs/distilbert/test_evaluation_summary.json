@@ -1,0 +1,254 @@
+{
+  "test_set_size": 3127,
+  "truncated_test_examples_gt_64_tokens": 0,
+  "models": {
+    "frozen": {
+      "test_macro_f1_mean": 0.5258,
+      "test_macro_f1_std": 0.0063,
+      "test_accuracy_mean": 0.5821,
+      "test_accuracy_std": 0.0087,
+      "avg_latency_ms_per_100": 180.3542,
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_macro_f1": 0.5336,
+          "test_accuracy": 0.5913,
+          "latency_ms_per_100": 181.6635
+        },
+        {
+          "seed": 100,
+          "test_macro_f1": 0.5257,
+          "test_accuracy": 0.5846,
+          "latency_ms_per_100": 181.7954
+        },
+        {
+          "seed": 2026,
+          "test_macro_f1": 0.5182,
+          "test_accuracy": 0.5705,
+          "latency_ms_per_100": 177.6036
+        }
+      ],
+      "seed42_classification_report": {
+        "Joy": {
+          "precision": 0.5804066543438078,
+          "recall": 0.6460905349794238,
+          "f1-score": 0.611489776046738,
+          "support": 486.0
+        },
+        "Anger": {
+          "precision": 0.4916864608076009,
+          "recall": 0.6160714285714286,
+          "f1-score": 0.5468956406869221,
+          "support": 672.0
+        },
+        "Sadness": {
+          "precision": 0.3765586034912718,
+          "recall": 0.5335689045936396,
+          "f1-score": 0.4415204678362573,
+          "support": 283.0
+        },
+        "Fear": {
+          "precision": 0.2864583333333333,
+          "recall": 0.6875,
+          "f1-score": 0.40441176470588236,
+          "support": 80.0
+        },
+        "Neutral": {
+          "precision": 0.7949609035621199,
+          "recall": 0.5697384806973848,
+          "f1-score": 0.6637649619151251,
+          "support": 1606.0
+        },
+        "accuracy": 0.5913015669971219,
+        "macro avg": {
+          "precision": 0.5060141911076267,
+          "recall": 0.6105938697683754,
+          "f1-score": 0.5336165222381849,
+          "support": 3127.0
+        },
+        "weighted avg": {
+          "precision": 0.6455647260151134,
+          "recall": 0.5913015669971219,
+          "f1-score": 0.6037760358523021,
+          "support": 3127.0
+        }
+      },
+      "seed42_confusion_matrix": [
+        [
+          314,
+          41,
+          36,
+          11,
+          84
+        ],
+        [
+          32,
+          414,
+          73,
+          41,
+          112
+        ],
+        [
+          16,
+          55,
+          151,
+          26,
+          35
+        ],
+        [
+          2,
+          8,
+          10,
+          55,
+          5
+        ],
+        [
+          177,
+          324,
+          131,
+          59,
+          915
+        ]
+      ],
+      "seed42_truncated_subset_f1": null,
+      "seed42_untruncated_subset_f1": 0.5336
+    },
+    "top2": {
+      "test_macro_f1_mean": 0.667,
+      "test_macro_f1_std": 0.0111,
+      "test_accuracy_mean": 0.6915,
+      "test_accuracy_std": 0.0109,
+      "avg_latency_ms_per_100": 185.4989,
+      "per_seed": [
+        {
+          "seed": 42,
+          "test_macro_f1": 0.6741,
+          "test_accuracy": 0.6965,
+          "latency_ms_per_100": 184.2859
+        },
+        {
+          "seed": 100,
+          "test_macro_f1": 0.6513,
+          "test_accuracy": 0.6764,
+          "latency_ms_per_100": 184.1131
+        },
+        {
+          "seed": 2026,
+          "test_macro_f1": 0.6756,
+          "test_accuracy": 0.7016,
+          "latency_ms_per_100": 188.0977
+        }
+      ],
+      "seed42_classification_report": {
+        "Joy": {
+          "precision": 0.7281021897810219,
+          "recall": 0.8209876543209876,
+          "f1-score": 0.7717601547388782,
+          "support": 486.0
+        },
+        "Anger": {
+          "precision": 0.558891454965358,
+          "recall": 0.7202380952380952,
+          "f1-score": 0.6293888166449935,
+          "support": 672.0
+        },
+        "Sadness": {
+          "precision": 0.518324607329843,
+          "recall": 0.6996466431095406,
+          "f1-score": 0.5954887218045113,
+          "support": 283.0
+        },
+        "Fear": {
+          "precision": 0.5284552845528455,
+          "recall": 0.8125,
+          "f1-score": 0.6403940886699507,
+          "support": 80.0
+        },
+        "Neutral": {
+          "precision": 0.8543046357615894,
+          "recall": 0.6425902864259029,
+          "f1-score": 0.7334754797441365,
+          "support": 1606.0
+        },
+        "accuracy": 0.696514230892229,
+        "macro avg": {
+          "precision": 0.6376156344781315,
+          "recall": 0.7391925358189052,
+          "f1-score": 0.674101452320494,
+          "support": 3127.0
+        },
+        "weighted avg": {
+          "precision": 0.7324618655714688,
+          "recall": 0.696514230892229,
+          "f1-score": 0.7021877760863084,
+          "support": 3127.0
+        }
+      },
+      "seed42_confusion_matrix": [
+        [
+          399,
+          12,
+          16,
+          6,
+          53
+        ],
+        [
+          24,
+          484,
+          49,
+          16,
+          99
+        ],
+        [
+          11,
+          41,
+          198,
+          10,
+          23
+        ],
+        [
+          1,
+          6,
+          7,
+          65,
+          1
+        ],
+        [
+          113,
+          323,
+          112,
+          26,
+          1032
+        ]
+      ],
+      "seed42_truncated_subset_f1": null,
+      "seed42_untruncated_subset_f1": 0.6741
+    }
+  },
+  "paired_bootstrap_95_ci": {
+    "top2_vs_frozen_seed42": {
+      "mean_diff_macro_f1": 0.1405,
+      "ci_95_lower": 0.118,
+      "ci_95_upper": 0.1617,
+      "statistically_significant_at_05": true,
+      "resampling_unit": "test_comment",
+      "iterations": 1000
+    },
+    "frozen_vs_tfidf_baseline": {
+      "mean_diff_macro_f1": -0.1101,
+      "ci_95_lower": -0.1362,
+      "ci_95_upper": -0.0859,
+      "statistically_significant_at_05": true,
+      "resampling_unit": "test_comment",
+      "iterations": 1000
+    },
+    "top2_vs_tfidf_baseline": {
+      "mean_diff_macro_f1": 0.0303,
+      "ci_95_lower": 0.0107,
+      "ci_95_upper": 0.0504,
+      "statistically_significant_at_05": true,
+      "resampling_unit": "test_comment",
+      "iterations": 1000
+    }
+  }
+}

@@ -8,9 +8,9 @@ import torch.nn as nn
 from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 
-from .dataset import MODEL_NAME, MODEL_REVISION, GoEmotionsDataset, compute_class_weights, get_tokenizer,validate_text_input
+from src.dataset import MODEL_NAME, MODEL_REVISION, GoEmotionsDataset, compute_class_weights, get_tokenizer,validate_text_input
 
-from .model import DistilBertEmotionClassifier
+from src.model import DistilBertEmotionClassifier
 from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
