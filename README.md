@@ -1,5 +1,7 @@
 # Contextual vs. Lexical Representations for Multi-Class Emotion Classification in Social Media Text
 
+**A Controlled Ablation of Pretrained DistilBERT Fine-Tuning vs. TF-IDF in PyTorch**
+
 **Reference Textbook:** Daniel Jurafsky and James H. Martin, _Speech and Language Processing_ (3rd ed., August 2026 draft), Chapters 2, 4, 6, 7, 9, and 11.
 
 ---

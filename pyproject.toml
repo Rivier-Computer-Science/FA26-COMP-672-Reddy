@@ -1,7 +1,7 @@
 [project]
 name = "fa26-comp-672-reddy"
 version = "0.1.0"
-description = "Add your description here"
+description = "Contextual vs. Lexical Representations for Fine-Grained Emotion Classification in Social Media Text: A Controlled Ablation of Pretrained DistilBERT Fine-Tuning vs. TF-IDF in PyTorch"
 readme = "README.md"
 authors = [
     { name = "Vinay Reddy", email = "vreddy@rivier.edu" }
