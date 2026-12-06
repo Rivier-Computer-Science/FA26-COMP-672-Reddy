@@ -59,15 +59,27 @@ FA26-COMP-672-Reddy/
 ### Software Requirements
 
 - **Python:** `3.10+`
+- **Dependency Files:** `pyproject.toml`, `uv.lock` (exact lockfile), and `requirements.txt`
 - **Core Libraries:** `torch>=2.1.0`, `transformers>=4.38.0`, `datasets>=2.18.0`, `scikit-learn>=1.4.0`, `pandas>=2.1.0`, `numpy>=1.26.0`, `matplotlib>=3.8.0`
 
-Install all dependencies in an isolated virtual environment:
+1. **Clone the repository and navigate to the project root:**
 
-```bash
-python -m venv .venv
-source .venv/bin/activate        # On Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
+   ```bash
+   git clone https://github.com/Rivier-Computer-Science/FA26-COMP-672-Reddy.git
+   cd FA26-COMP-672-Reddy
+   ```
+
+2. **Install dependencies using either `uv` (recommended) or standard `venv` + `pip`:**
+   - **Option A — Using `uv` (reproduces exact `uv.lock` environment):**
+     ```bash
+     uv sync --frozen
+     ```
+   - **Option B — Using standard `venv` and `pip`:**
+     ```bash
+     python -m venv .venv
+     source .venv/bin/activate        # On Windows PowerShell: .venv\Scripts\Activate.ps1
+     pip install -e .                 # Or: pip install -r requirements.txt
+     ```
 
 ### Hardware & Runtime Profile
 
@@ -75,6 +87,27 @@ pip install -r requirements.txt
 - **DistilBERT Multi-Seed Training & Evaluation:** Executed on a single **NVIDIA Tesla T4 GPU (16 GB VRAM)** via Google Colab:
   - `Frozen DistilBERT` (`99,077` trainable params / `0.15%`): `237.99s` average per 4-epoch seed (`338.19 MB` peak VRAM; `180.35 ms` per 100 test comments).
   - `Top-2 Unfrozen DistilBERT` (`14,274,821` trainable params / `21.48%`): `357.18s` average per 4-epoch seed (`627.93 MB` peak VRAM; `185.50 ms` per 100 test comments).
+
+### Running on Google Colab (T4 GPU)
+
+To reproduce the DistilBERT multi-seed training and evaluation on a free Google Colab T4 GPU:
+
+1. Open a new Google Colab notebook and select **Runtime → Change runtime type → T4 GPU**.
+2. Clone the repository and install dependencies in a notebook cell:
+   ```python
+   !nvidia-smi  # Confirm Tesla T4 GPU is active
+   !git clone https://github.com/Rivier-Computer-Science/FA26-COMP-672-Reddy.git
+   %cd FA26-COMP-672-Reddy
+   !pip install -q -r requirements.txt
+   ```
+3. Run the deterministic data preparation, baseline, training, evaluation, and plotting pipeline:
+   ```python
+   !python src/prepare_data.py
+   !python src/baseline.py
+   !python -m src.train
+   !python -m src.evaluate
+   !python -m src.plot_results
+   ```
 
 ---
 
@@ -95,7 +128,7 @@ pip install -r requirements.txt
 
 ## 5. Execution Order & Reproduction Commands
 
-Run the following scripts in exact sequence from the repository root directory:
+Run the following scripts in exact sequence from the repository root directory with your virtual environment activated _(if using `uv` without activating `.venv`, prefix each command with `uv run`, e.g., `uv run python -m src.train`)_:
 
 ```bash
 # Step 1: Download GoEmotions ('simplified'), apply deterministic 5-class rules, and write summary audit
@@ -126,7 +159,34 @@ python -m src.plot_results
 
 ---
 
-## 6. Acknowledgments & Attribution
+## 6. Key Experimental Results & Visual Diagnostics
+
+Evaluated on the locked held-out test split (`n = 3,127` comments; `0` truncated at `max_length = 64`):
+
+| Model                                    |   Trainable Params    | Test Macro F1 (Mean ± SD) | Test Accuracy (Mean ± SD) | `Fear` F1 (`n=80`) | Inference Latency (ms / 100) |
+| :--------------------------------------- | :-------------------: | :-----------------------: | :-----------------------: | :----------------: | :--------------------------: |
+| **TF-IDF (1,2)-gram + LogReg (`C=1.0`)** |        125,005        |         `0.6439`          |         `0.6869`          |      `0.5967`      |         `0.0389 ms`          |
+| **Frozen DistilBERT + MLP**              |   99,077 (`0.15%`)    |     `0.5258 ± 0.0063`     |     `0.5821 ± 0.0087`     |      `0.4044`      |         `180.35 ms`          |
+| **Top-2 Unfrozen DistilBERT + MLP**      | 14,274,821 (`21.48%`) |   **`0.6670 ± 0.0111`**   |   **`0.6915 ± 0.0109`**   |    **`0.6404`**    |         `185.50 ms`          |
+
+- **Paired Bootstrap Significance (`1,000` comment-level resamples, Seed 42):**
+  - `Top-2 Unfrozen` vs. `Frozen DistilBERT`: **`+0.1405` Macro F1** (`95% CI: [+0.1180, +0.1617]`, significant).
+  - `Top-2 Unfrozen` vs. `TF-IDF Baseline`: **`+0.0303` Macro F1** (`95% CI: [+0.0107, +0.0504]`, significant).
+  - `Frozen DistilBERT` vs. `TF-IDF Baseline`: **`-0.1101` Macro F1** (`95% CI: [-0.1362, -0.0859]`, unadapted `[CLS]` underperforms lexical n-grams).
+
+### Model Comparison & Validation Progression
+
+![Held-Out Test Macro F1 Comparison](outputs/figures/fig2_model_comparison.png)
+
+![Validation Loss and Macro F1 Curves](outputs/figures/fig1_training_curves.png)
+
+### Confusion Matrix Shift (`Frozen` vs. `Top-2 Unfrozen`, Seed 42)
+
+![Confusion Matrices](outputs/figures/fig3_confusion_matrices.png)
+
+---
+
+## 7. Acknowledgments & Attribution
 
 - **Course Material:** Problem formulation, subword tokenization, linear classification, Transformer self-attention, and transfer learning design follow Jurafsky & Martin, _Speech and Language Processing_ (3rd ed., Aug 2026 draft).
 - **External Libraries & Datasets:** Built using PyTorch, Hugging Face `transformers` and `datasets`, `scikit-learn`, `pandas`, `numpy`, and `matplotlib`. Dataset sourced from Google Research's GoEmotions release (Demszky et al., 2020).
@@ -134,7 +194,7 @@ python -m src.plot_results
 
 ---
 
-## 7. Author
+## 8. Author
 
 Vinay Reddy  
 FA26-COMP-672 Speech and Language Processing Final Project
